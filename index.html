@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="G1454 Granary Caliper — a pure HTML5, CSS3, ES6+ modules, Canvas 2D, and Web Audio precision sorting game."
+    />
+    <meta name="theme-color" content="#1b1a17" />
+    <title>G1454 — Granary Caliper</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./css/main.css" />
+  </head>
+  <body>
+    <main id="app" class="app" aria-label="Granary Caliper Game">
+      <div id="stage-shell" class="stage-shell">
+        <canvas
+          id="game-canvas"
+          class="game-canvas"
+          width="1280"
+          height="720"
+          aria-label="Granary Caliper playfield"
+        >
+          Your browser does not support HTML5 Canvas 2D.
+        </canvas>
+
+        <div id="hud-layer" class="stage-layer hud-layer" aria-hidden="true"></div>
+        <div id="screen-layer" class="stage-layer screen-layer"></div>
+        <div id="overlay-layer" class="stage-layer overlay-layer" aria-hidden="true"></div>
+        <div id="debug-layer" class="stage-layer debug-layer" hidden></div>
+
+        <div
+          id="sr-announcer"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+      </div>
+    </main>
+
+    <noscript>
+      <div class="noscript-banner">
+        Granary Caliper requires JavaScript (ES6+ modules) enabled and must be served over a local HTTP server.
+      </div>
+    </noscript>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
