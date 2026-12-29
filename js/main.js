@@ -13,6 +13,7 @@ import {
   WORLD_WIDTH,
   validateKeyBindings,
 } from "./core/constants.js";
+import { logger } from "./core/logger.js";
 
 function detectCapabilities() {
   const hasCanvas2d = Boolean(document.createElement("canvas").getContext?.("2d"));
@@ -150,6 +151,13 @@ function boot() {
   const capabilities = detectCapabilities();
   renderScaffoldFrame(canvas, capabilities);
   renderStatusBadge(capabilities);
+
+  const keyCheck = validateKeyBindings(DEFAULT_KEY_BINDINGS);
+  logger.info("BOOT", "Scaffold initialized.", {
+    world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
+    capabilities,
+    keyBindingsValid: keyCheck.valid,
+  });
 
   const announcer = document.getElementById("sr-announcer");
   if (announcer) {
