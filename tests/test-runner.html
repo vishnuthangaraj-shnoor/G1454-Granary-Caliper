@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>G1454 Granary Caliper — Browser Test Suite</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      :root {
+        --bg: #11100d;
+        --panel: #1b1915;
+        --ink: #f4ecda;
+        --muted: #b0a287;
+        --pass: #5fd694;
+        --fail: #ee6a5e;
+        --accent: #d4a34b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 1.5rem;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem 1.25rem;
+        background: var(--panel);
+        border: 1px solid rgba(212, 163, 75, 0.35);
+        border-radius: 8px;
+      }
+      h1 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+      .summary { font-weight: 700; font-size: 0.95rem; }
+      .summary.ok { color: var(--pass); }
+      .summary.bad { color: var(--fail); }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0.45rem;
+      }
+      li {
+        padding: 0.65rem 0.9rem;
+        border-radius: 6px;
+        background: var(--panel);
+        border-left: 4px solid var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+      li.pass { border-left-color: var(--pass); }
+      li.fail { border-left-color: var(--fail); color: #ffd4cf; }
+      .badge { font-weight: 700; white-space: nowrap; }
+      li.pass .badge { color: var(--pass); }
+      li.fail .badge { color: var(--fail); }
+      .err { display: block; color: var(--fail); margin-top: 0.3rem; font-size: 0.78rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>G1454 Granary Caliper — Zero-Dependency Test Suite</h1>
+      <div id="summary" class="summary">Running...</div>
+    </header>
+    <ul id="results"></ul>
+    <script type="module">
+      import { runAllTests } from "./tests.js";
+
+      const summaryEl = document.getElementById("summary");
+      const resultsEl = document.getElementById("results");
+
+      const report = await runAllTests();
+      summaryEl.textContent = `${report.passed}/${report.total} passed (${report.failed} failed) in ${report.durationMs}ms`;
+      summaryEl.className = `summary ${report.failed === 0 ? "ok" : "bad"}`;
+
+      for (const t of report.tests) {
+        const li = document.createElement("li");
+        li.className = t.ok ? "pass" : "fail";
+        const left = document.createElement("div");
+        left.textContent = t.name;
+        if (!t.ok && t.error) {
+          const err = document.createElement("span");
+          err.className = "err";
+          err.textContent = t.error;
+          left.appendChild(err);
+        }
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = t.ok ? "PASS" : "FAIL";
+        li.append(left, badge);
+        resultsEl.appendChild(li);
+      }
+    </script>
+  </body>
+</html>
