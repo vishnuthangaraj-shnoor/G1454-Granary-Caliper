@@ -1,0 +1,232 @@
+/* G1454 Granary Caliper — Menus, cards, level select & shared controls */
+
+.screen-backdrop {
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2.5cqw, 1.75rem);
+  background: radial-gradient(circle at 50% 40%, rgba(27, 26, 23, 0.65), rgba(12, 11, 8, 0.88));
+}
+
+.panel {
+  pointer-events: auto;
+  width: min(100%, 42rem);
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.4cqw, 1rem);
+  padding: clamp(0.85rem, 2.2cqw, 1.5rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  box-shadow: var(--shadow-panel);
+  font-size: clamp(0.74rem, 1.15cqw, 0.96rem);
+}
+
+.panel-wide {
+  width: min(100%, 54rem);
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  text-align: center;
+}
+
+.panel-eyebrow {
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.panel-title {
+  color: var(--ink-primary);
+  font-size: clamp(1.35rem, 3cqw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.panel-subtitle {
+  color: var(--ink-muted);
+  font-size: 0.95em;
+}
+
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+  color: var(--ink-secondary);
+}
+
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55em;
+  margin-top: 0.25em;
+}
+
+/* Shared button system */
+.btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 2.35em;
+  padding: 0.45em 1.15em;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-control);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: 0.01em;
+  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-control-hover);
+  border-color: var(--border-strong);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--bg-control-active);
+}
+
+.btn-primary {
+  background: var(--accent-brass);
+  border-color: var(--accent-brass-bright);
+  color: var(--ink-inverse);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-brass-bright);
+  border-color: var(--accent-brass-bright);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--ink-secondary);
+}
+
+.btn-danger {
+  background: rgba(120, 34, 28, 0.72);
+  border-color: var(--border-danger);
+  color: var(--ink-primary);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(160, 44, 36, 0.85);
+}
+
+/* 5-level selection grid */
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.35rem, 0.9cqw, 0.65rem);
+}
+
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4em;
+  padding: 0.65em 0.7em;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel-elevated);
+  text-align: left;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.level-card:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.level-card.is-locked {
+  opacity: 0.55;
+}
+
+.level-card-num {
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.level-card-title {
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1.2;
+}
+
+.level-card-meta {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+}
+
+/* Settings rows */
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45em 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.keycap {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border-subtle);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-control);
+  color: var(--accent-brass-bright);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+
+.scaffold-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1cqw, 0.78rem);
+  letter-spacing: 0.03em;
+}
+
+.scaffold-badge strong {
+  color: var(--accent-brass-bright);
+}
+
+@media (max-width: 720px) {
+  .level-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

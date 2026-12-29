@@ -1,0 +1,88 @@
+/* G1454 Granary Caliper — Motion keyframes & utility classes */
+
+@keyframes gc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gc-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gc-countdown-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes gc-pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(114, 213, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(114, 213, 255, 0);
+  }
+}
+
+@keyframes gc-emp-flash {
+  0% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gc-damage-flash {
+  0% {
+    opacity: 0.36;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.anim-fade-in {
+  animation: gc-fade-in var(--dur-base) var(--ease-out) both;
+}
+
+.anim-slide-up {
+  animation: gc-slide-up var(--dur-slow) var(--ease-out) both;
+}
+
+.anim-countdown {
+  animation: gc-countdown-pop 850ms var(--ease-out) both;
+}
+
+.anim-pulse-emp {
+  animation: gc-pulse-ring 1.1s ease-in-out infinite;
+}
+
+.anim-emp-flash {
+  animation: gc-emp-flash 420ms var(--ease-out) both;
+}
+
+.anim-damage-flash {
+  animation: gc-damage-flash 360ms var(--ease-out) both;
+}

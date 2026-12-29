@@ -19,7 +19,14 @@ G1454-Granary-Caliper/
 ├── favicon.svg     # Standalone SVG caliper & grain kernel favicon
 ├── README.md       # Project overview and local server instructions
 ├── css/
-│   └── main.css    # Base theme, responsive 16:9 layout, accessibility styles
+│   ├── tokens.css      # Color, spacing, typography & z-index tokens
+│   ├── reset.css       # Reset, focus outlines, reduced-motion & a11y utilities
+│   ├── layout.css      # Responsive locked 16:9 stage with zero scrollbars
+│   ├── animations.css  # Keyframes & reduced-motion-safe animation utilities
+│   ├── hud.css         # Top HUD & bottom clickable switch rack
+│   ├── screens.css     # Menus, 5-level select, settings & shared controls
+│   ├── overlays.css    # Countdown, banners, toasts & feedback vignettes
+│   └── debug.css       # Hidden F3 diagnostic & log drawer
 ├── js/
 │   └── main.js     # ES6+ module entry point and capability check
 └── tests/          # Folder reserved for zero-dependency browser tests
