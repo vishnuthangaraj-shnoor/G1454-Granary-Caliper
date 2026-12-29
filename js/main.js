@@ -5,8 +5,14 @@
  * localStorage. Zero frameworks, build tools, or external assets.
  */
 
-const WORLD_WIDTH = 1280;
-const WORLD_HEIGHT = 720;
+import {
+  CALIPER,
+  DEFAULT_KEY_BINDINGS,
+  MAX_DPR,
+  WORLD_HEIGHT,
+  WORLD_WIDTH,
+  validateKeyBindings,
+} from "./core/constants.js";
 
 function detectCapabilities() {
   const hasCanvas2d = Boolean(document.createElement("canvas").getContext?.("2d"));
@@ -29,7 +35,7 @@ function renderScaffoldFrame(canvas, capabilities) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
   canvas.width = WORLD_WIDTH * dpr;
   canvas.height = WORLD_HEIGHT * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -71,8 +77,9 @@ function renderScaffoldFrame(canvas, capabilities) {
   ctx.fillStyle = "#b8aa8f";
   ctx.font = '12px ui-monospace, "Cascadia Mono", Consolas, monospace';
   ctx.textAlign = "center";
-  for (let mm = 10; mm <= 60; mm += 2) {
-    const t = (mm - 10) / 50;
+  const mmSpan = CALIPER.MAX_MM - CALIPER.MIN_MM;
+  for (let mm = CALIPER.MIN_MM; mm <= CALIPER.MAX_MM; mm += 2) {
+    const t = (mm - CALIPER.MIN_MM) / mmSpan;
     const x = ruleX + t * ruleW;
     const major = mm % 10 === 0;
     const h = major ? 20 : 10;
@@ -105,10 +112,12 @@ function renderScaffoldFrame(canvas, capabilities) {
   );
 
   // Capability summary line
+  const keyCheck = validateKeyBindings(DEFAULT_KEY_BINDINGS);
   const statusParts = [
     `Canvas 2D: ${capabilities.hasCanvas2d ? "OK" : "MISSING"}`,
     `Web Audio: ${capabilities.hasWebAudio ? "OK" : "MISSING"}`,
     `localStorage: ${capabilities.hasLocalStorage ? "OK" : "FALLBACK"}`,
+    `Keys: ${keyCheck.valid ? "OK" : "CONFLICT"}`,
   ];
   ctx.fillStyle = "rgba(243, 216, 155, 0.78)";
   ctx.font = '13px ui-monospace, "Cascadia Mono", Consolas, monospace';
