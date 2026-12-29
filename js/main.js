@@ -8,12 +8,12 @@
 import {
   CALIPER,
   DEFAULT_KEY_BINDINGS,
-  MAX_DPR,
   WORLD_HEIGHT,
   WORLD_WIDTH,
   validateKeyBindings,
 } from "./core/constants.js";
 import { logger } from "./core/logger.js";
+import { createViewport } from "./core/viewport.js";
 
 function detectCapabilities() {
   const hasCanvas2d = Boolean(document.createElement("canvas").getContext?.("2d"));
@@ -32,14 +32,13 @@ function detectCapabilities() {
   return { hasCanvas2d, hasWebAudio, hasLocalStorage };
 }
 
-function renderScaffoldFrame(canvas, capabilities) {
+function renderScaffoldFrame(canvas, viewport, capabilities) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-  canvas.width = WORLD_WIDTH * dpr;
-  canvas.height = WORLD_HEIGHT * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  viewport.resize();
+  viewport.clearLetterbox(ctx, "#14130f");
+  viewport.applyTransform(ctx, { includeShake: false });
 
   // Warm dark granary backdrop
   const bg = ctx.createLinearGradient(0, 0, 0, WORLD_HEIGHT);
@@ -149,12 +148,14 @@ function boot() {
   if (!(canvas instanceof HTMLCanvasElement)) return;
 
   const capabilities = detectCapabilities();
-  renderScaffoldFrame(canvas, capabilities);
+  const viewport = createViewport(canvas);
+  renderScaffoldFrame(canvas, viewport, capabilities);
   renderStatusBadge(capabilities);
 
   const keyCheck = validateKeyBindings(DEFAULT_KEY_BINDINGS);
   logger.info("BOOT", "Scaffold initialized.", {
     world: { width: WORLD_WIDTH, height: WORLD_HEIGHT },
+    viewport: viewport.getMetrics(),
     capabilities,
     keyBindingsValid: keyCheck.valid,
   });
@@ -164,7 +165,7 @@ function boot() {
     announcer.textContent = "G1454 Granary Caliper scaffold loaded.";
   }
 
-  window.addEventListener("resize", () => renderScaffoldFrame(canvas, capabilities));
+  window.addEventListener("resize", () => renderScaffoldFrame(canvas, viewport, capabilities));
 }
 
 if (document.readyState === "loading") {
